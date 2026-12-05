@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p dist && cp *.html style.css dist/ && cp -R Documents blog photos dist/ && cd dist && python3 ../scripts/build_photo_albums.py",
+  "outputDirectory": "dist"
+}

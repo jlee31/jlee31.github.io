@@ -222,6 +222,75 @@ code {
     font-style: italic;
 }
 
+/* Photos */
+.photo-page {
+    max-width: 68rem;
+}
+
+.album-grid,
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+}
+
+.album-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+a.album-card {
+    display: block;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+.album-card:hover h2,
+.album-card:focus-visible h2 {
+    text-decoration: underline;
+}
+
+.album-card h2 {
+    margin: 0.65rem 0 0.1rem;
+    overflow-wrap: anywhere;
+}
+
+.album-preview {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.3rem;
+    height: 9rem;
+    overflow: hidden;
+    border-radius: 7px;
+}
+
+.album-preview img,
+.photo-grid img {
+    display: block;
+    width: 100%;
+    background: #f3f3f3;
+}
+
+.album-preview img {
+    height: 9rem;
+    min-width: 0;
+    object-fit: cover;
+}
+
+.photo-count {
+    margin: 0;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.photo-grid img {
+    aspect-ratio: 4 / 3;
+    border-radius: 7px;
+    object-fit: contain;
+}
+
 @media (max-width: 480px) {
     html { font-size: 16px; }
     main { padding-top: 2rem; }
