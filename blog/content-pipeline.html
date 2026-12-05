@@ -30,9 +30,11 @@
             <h1>Building a pipeline for short videos</h1>
             <p class="post-date"><a href="../blog.html">All posts</a></p>
 
-            <p>I've been building Content Pipeline, a tool that takes a short script and turns it into a video draft. It generates narration, uses word timings to line up the captions, and renders a clip I can review before publishing.</p>
+            <p>I've been building Content Pipeline to turn short scripts into video drafts. My Python CLI, <code>storypipe</code>, uses Kokoro for narration, Pillow to draw captions from word timings, and FFmpeg to put it all together. Each stage saves its output, so I can swap the background or tweak the captions and reuse the narration.</p>
 
-            <p>The part I wanted to make easier was revision. Each stage saves its output, so I can try a different background or tweak the captions and render again using the same narration.</p>
+            <p>When I start with a raw story, a Claude or Codex agent writes a script, runs a render, and revises the script if the clip falls outside the 45–70 second target. I use Storydesk, my macOS app, to review drafts and give the agent feedback before I publish.</p>
+
+            <p>A typical render takes about a minute. An individual video can reach around 1,000 views in a day.</p>
 
             <h2 id="ml-notebooks">Machine learning notebooks</h2>
             <p>I started my ML notebooks while working through <em>Hands-On Machine Learning</em>. They've grown into a place to keep study notes and run small experiments, from preprocessing data and training classifiers with scikit-learn to working through neural network examples in TensorFlow.</p>
