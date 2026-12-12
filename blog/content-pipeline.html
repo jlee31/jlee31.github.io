@@ -30,19 +30,23 @@
             <h1>Building a pipeline for short videos</h1>
             <p class="post-date"><a href="../blog.html">All posts</a></p>
 
-            <p>I've been building Content Pipeline to turn short scripts into video drafts. My Python CLI, <code>storypipe</code>, uses Kokoro for narration, Pillow to draw captions from word timings, and FFmpeg to put it all together. Each stage saves its output, so I can swap the background or tweak the captions and reuse the narration.</p>
+            <p>I built Content Pipeline to turn a raw story into a short video I can review. I give the story to a Claude or Codex agent, which edits it for spoken delivery and runs my Python command-line tool, <code>storypipe</code>, to make a first cut. I aim for 45–70 seconds. If a draft runs long, the agent can trim the script and check the length of the next cut. That accounts for things a word count can only approximate, like how long the narrator pauses after a question.</p>
 
-            <p>When I start with a raw story, a Claude or Codex agent writes a script, runs a render, and revises the script if the clip falls outside the 45–70 second target. I use Storydesk, my macOS app, to review drafts and give the agent feedback before I publish.</p>
+            <h2>The voice sets the timing</h2>
+            <p>The narration stage uses Kokoro to read the script aloud and saves the audio along with a timestamp for each word. While the narrator reads the title, the viewer sees a title card. When the story begins, captions take over. The pipeline groups words into short phrases, breaking at punctuation so a caption can end where the narrator takes a breath.</p>
+
+            <p>Pillow draws each phrase with the current word highlighted. FFmpeg overlays those images on the background footage at the recorded times and mixes in the narration and music. A pause in the voice carries through to the captions because both follow the same timeline.</p>
+
+            <h2>Revising a cut</h2>
+            <p>I keep the narration, word timings, and caption images from each render. If a caption is hard to read against the footage, I can change its styling and render the video again using the same voice track. If the footage itself is distracting, I can swap in another segment and reuse the captions too.</p>
+
+            <p>A typical render takes about a minute. I watch the draft in Storydesk, the macOS app I built for reviewing clips, and give the agent feedback before I publish. An individual video can reach around 1,000 views in a day.</p>
 
             <figure class="hero">
                 <a href="storydesk.webp"><img src="storydesk.webp" alt="Storydesk's Clips tab with gameplay footage, rendered drafts in review, and published clips" width="1800" height="1169"></a>
                 <figcaption>The Clips tab in Storydesk.</figcaption>
             </figure>
 
-            <p>A typical render takes about a minute. An individual video can reach around 1,000 views in a day.</p>
-
-            <h2 id="ml-notebooks">Machine learning notebooks</h2>
-            <p>I started my ML notebooks while working through <em>Hands-On Machine Learning</em>. They've grown into a place to keep study notes and run small experiments, from preprocessing data and training classifiers with scikit-learn to working through neural network examples in TensorFlow.</p>
         </article>
     </main>
 </body>
