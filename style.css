@@ -130,6 +130,10 @@ li {
     margin-bottom: 0.6rem;
 }
 
+.post-list .upcoming span {
+    color: #888;
+}
+
 .post-list time,
 .post-date {
     display: block;
