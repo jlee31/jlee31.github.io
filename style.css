@@ -1,6 +1,6 @@
 html {
     background-color: #ffffff;
-    font-size: 17px;
+    font-size: 16px;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -8,19 +8,19 @@ body {
     margin: 0;
     padding: 0;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-    color: #111;
+    line-height: 1.45;
+    color: #252525;
 }
 
 a:link,
 a:visited {
-    color: #111;
-    text-decoration: underline;
+    color: #065fce;
+    text-decoration: none;
     text-underline-offset: 0.12em;
 }
 
 a:hover {
-    color: #555;
+    text-decoration: underline;
 }
 
 /* Top bar: domain on the left, icons on the right */
@@ -59,24 +59,69 @@ a:hover {
 }
 
 main {
-    max-width: 39rem;
+    max-width: 40rem;
     margin: 0 auto;
-    padding: 3rem 1rem 5rem;
+    padding: 3rem 1.25rem 5rem;
 }
 
 h1 {
-    font-size: 1.85rem;
-    font-weight: 400;
-    font-style: italic;
-    margin: 0 0 1rem;
-    letter-spacing: -0.01em;
+    font-size: 1.5rem;
+    margin: 0 0 0.65rem;
+    letter-spacing: -0.02em;
 }
 
 h2 {
-    font-size: 1.25rem;
-    font-weight: 400;
-    font-style: italic;
-    margin: 1.8rem 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #666;
+    margin: 2.25rem 0 0.85rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.intro {
+    min-height: calc(100svh - 3rem);
+    display: flow-root;
+}
+
+.contacts {
+    font-size: 0.95rem;
+    color: #777;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.projects a {
+    color: #444;
+    font-size: 0.94rem;
+    text-decoration: none;
+}
+
+.projects img {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.65rem;
+}
+
+.projects strong {
+    display: block;
+    color: #222;
+    font-size: 1rem;
+    margin-bottom: 0.15rem;
+}
+
+.projects a:hover strong {
+    color: #065fce;
+    text-decoration: underline;
+}
+
+@media (max-width: 540px) {
+    .projects { grid-template-columns: 1fr; }
 }
 
 p {
@@ -104,14 +149,14 @@ li {
 
 /* Hero photo */
 .hero {
-    margin: 2.75rem 0 1.5rem;
+    margin: 0 0 1.5rem;
 }
 
 .hero img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 12px;
+
 }
 
 .hero figcaption {
@@ -163,47 +208,6 @@ pre {
 code {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-size: 0.9em;
-}
-
-/* GitHub contributions */
-.contrib {
-    margin-top: 0.25rem;
-}
-
-.contrib-grid {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(7, 1fr);
-    gap: 3px;
-}
-
-.contrib-grid span {
-    display: block;
-    aspect-ratio: 1 / 1;
-    border-radius: 1.5px;
-    background: #ebedf0;
-}
-
-.contrib-grid .l1 { background: #9be9a8; }
-.contrib-grid .l2 { background: #40c463; }
-.contrib-grid .l3 { background: #30a14e; }
-.contrib-grid .l4 { background: #216e39; }
-
-.contrib-caption {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    color: #333;
-    margin-top: 0.45rem;
-}
-
-.contrib-caption a {
-    color: #333;
-    text-decoration: none;
-}
-
-.contrib-caption a:hover {
-    text-decoration: underline;
 }
 
 /* Project and paper lists */
