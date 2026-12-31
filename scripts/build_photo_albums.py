@@ -41,6 +41,7 @@ def album_page(album, images):
 <html lang="en">
 <head>
     <link rel="icon" href="../../favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../jl-32.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../style.css">
