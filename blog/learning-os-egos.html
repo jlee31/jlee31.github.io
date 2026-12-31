@@ -38,8 +38,8 @@
 
             <p>I also like how much it builds on CS 241. That course covered assembly, memory layout, and how a program gets compiled and linked, and egos-2000 starts from there. The machine here is RISC-V (reduced instruction set computer) rather than ARM, which is what we used in 241. The two are similar enough that the assembly hasn't been hard to follow.</p>
 
-            <h2>Where I'm at: P0</h2>
-            <p>I'm on the first project, P0, which is a bare-metal "Hello, World!" with no operating system and no standard library setup. Just getting it to run took some work. I installed a RISC-V GCC cross-compiler and QEMU, which emulates a 32-bit RISC-V machine, and then the program printed its first line.</p>
+            <h2>Finishing P0</h2>
+            <p>I finished P0, the first project. It starts with a bare-metal "Hello, World!" with no operating system and no standard library setup. Just getting it to run took some work. I installed a RISC-V GCC cross-compiler and QEMU, which emulates a 32-bit RISC-V machine, and then the program printed its first line.</p>
 
             <p>Even this program shows a lot about what an OS normally does for you. The entry point is four lines of assembly that set the stack pointer by hand and call <code>main</code>:</p>
 <pre><code>_start:
@@ -55,7 +55,7 @@ _end:
     }
 }</code></pre>
 
-            <p>There's no <code>printf</code> until you write one, so that's what I'm working on now: a basic version that handles format strings with <code>va_list</code>. After that comes <code>malloc</code>, which needs a <code>_sbrk</code> that hands out memory from a heap region the linker script reserves. Then P0 is done and I move on to threads.</p>
+            <p>Once I could print a character, I wrote a basic <code>printf</code> that uses <code>va_list</code> to read the arguments for each format specifier. To get <code>malloc</code> working, I implemented <code>_sbrk</code> so the allocator could draw memory from the heap region reserved by the linker script. That wrapped up P0. Threads are next.</p>
 
             <p>I'll keep posting as I go through the projects.</p>
         </article>
